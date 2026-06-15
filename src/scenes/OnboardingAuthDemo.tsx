@@ -124,10 +124,10 @@ export const OnboardingAuthDemo = () => {
           );
         })}
         {stage === 1 ? (
-          <Touch x={280} y={1025} start={190} label="Next" />
+          <Touch x={280} y={1025} start={352} label="Next" />
         ) : null}
         {stage === 2 ? (
-          <Touch x={278} y={698} start={510} label="Login" />
+          <Touch x={278} y={698} start={675} label="Login" />
         ) : null}
       </div>
     </AbsoluteFill>

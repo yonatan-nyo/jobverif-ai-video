@@ -1,25 +1,34 @@
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
-import { HomeScreen, SearchScreen } from "../components/figma/JobverifPhone";
+import {
+  HomeScreen,
+  JobResultsScreen,
+  SearchScreen,
+} from "../components/figma/JobverifPhone";
 import { Touch } from "./Touch";
 
 export const HomeSearchDemo = () => {
   const frame = useCurrentFrame();
-  const showSearch = frame >= 360;
+  const stage = frame < 360 ? 0 : frame < 600 ? 1 : 2;
   const phoneScale = interpolate(
     frame,
-    [0, 120, 360, 540],
-    [0.74, 0.8, 0.8, 0.78],
+    [0, 120, 360, 600, 760],
+    [0.74, 0.8, 0.8, 0.78, 0.76],
     {
       easing: Easing.out(Easing.cubic),
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     },
   );
-  const phoneX = interpolate(frame, [0, 320, 520], [0, 0, -250], {
+  const phoneX = interpolate(frame, [0, 320, 520, 760], [0, 0, -210, -250], {
     easing: Easing.out(Easing.cubic),
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
+  const screens = [
+    { start: 0, end: 360, node: <HomeScreen key="home" /> },
+    { start: 360, end: 600, node: <SearchScreen key="search" /> },
+    { start: 600, end: 840, node: <JobResultsScreen key="results" /> },
+  ];
 
   return (
     <AbsoluteFill className="overflow-hidden bg-[radial-gradient(circle_at_78%_54%,#e3f2ff_0%,#f7f9fc_46%,#ffffff_86%)] px-[92px] pt-[132px]">
@@ -42,32 +51,56 @@ export const HomeSearchDemo = () => {
           body="Pengguna bisa cek lewat link, screenshot, atau nama perusahaan."
         />
         <DemoStep
-          active={frame >= 360}
-          title="Search and filter"
-          body="Filter dan kategori membuat pencarian tetap terarah."
+          active={frame >= 360 && frame < 600}
+          title="Search jobs"
+          body="Pengguna mengetik role untuk masuk ke daftar lowongan relevan."
+        />
+        <DemoStep
+          active={frame >= 600}
+          title="Review job list"
+          body="Daftar lowongan menampilkan status aman, caution, dan risky."
         />
       </div>
 
       <div
         className="absolute right-[118px] top-[58px] scale-115"
         style={{
-          transform: `translateX(${phoneX}px) scale(${phoneScale}) rotate(${showSearch ? -1 : 3}deg)`,
+          transform: `translateX(${phoneX}px) scale(${phoneScale}) rotate(${stage === 0 ? 3 : -1}deg)`,
         }}
       >
         <div className="relative h-[1180px] w-[542px]">
-          {showSearch ? <SearchScreen /> : <HomeScreen />}
+          {screens.map(({ start, end, node }, index) => {
+            const opacity = interpolate(
+              frame,
+              [start - 14, start + 12, end - 14, end + 12],
+              [0, 1, 1, 0],
+              {
+                easing: Easing.out(Easing.cubic),
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              },
+            );
+
+            return (
+              <div
+                key={index}
+                className="absolute left-0 top-0"
+                style={{ opacity }}
+              >
+                {node}
+              </div>
+            );
+          })}
           <div className="pointer-events-none absolute inset-0 z-40">
-            {!showSearch ? (
+            {stage === 0 ? (
               <>
-                <Touch x={280} y={365} start={70} label="Paste" />
-                <Touch x={120} y={620} start={210} label="Link" />
+                <Touch x={280} y={365} start={112} label="Paste" />
+                <Touch x={120} y={620} start={292} label="Link" />
               </>
-            ) : (
-              <>
-                <Touch x={180} y={200} start={410} label="Type" />
-                <Touch x={190} y={310} start={570} label="Filter" />
-              </>
-            )}
+            ) : null}
+            {stage === 1 ? (
+              <Touch x={180} y={200} start={475} label="Type" />
+            ) : null}
           </div>
         </div>
       </div>

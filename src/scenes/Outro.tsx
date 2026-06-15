@@ -55,7 +55,7 @@ export const Outro = () => {
   };
 
   return (
-    <AbsoluteFill className="bg-[radial-gradient(circle_at_78%_36%,#123c91_0%,#000637_42%,#00031f_100%)] px-[104px] pt-[140px] text-white">
+    <AbsoluteFill className="bg-[radial-gradient(circle_at_78%_36%,#d9edff_0%,#f7f9fc_42%,#ffffff_100%)] px-[104px] pt-[140px] text-[#000637]">
       <div
         className="pt-20"
         style={{
@@ -69,7 +69,7 @@ export const Outro = () => {
       <h1 className="mt-14 max-w-[900px] text-[76px] font-black leading-[0.98] tracking-[0]">
         Lamar kerja dengan bukti, bukan tebak-tebakan.
       </h1>
-      <div className="mt-8 max-w-[820px] text-[30px] font-semibold leading-[1.24] text-blue-100">
+      <div className="mt-8 max-w-[820px] text-[30px] font-semibold leading-[1.24] text-slate-600">
         Jobverif.AI menjaga pencari kerja dari penipuan rekrutmen, dari link
         pertama sampai keputusan melamar.
       </div>
@@ -85,7 +85,7 @@ export const Outro = () => {
       <div
         className="absolute bottom-[82px] right-[300px] scale-150"
         style={{
-          opacity: interpolate(frame, [18, 52], [0, 0.46], {
+          opacity: interpolate(frame, [18, 52], [0, 0.58], {
             easing: Easing.in(Easing.cubic),
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
