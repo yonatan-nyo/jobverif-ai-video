@@ -61,7 +61,7 @@ export const Benefits = () => {
   };
 
   return (
-    <AbsoluteFill className="bg-[radial-gradient(circle_at_78%_50%,#e3f2ff_0%,#f7f9fc_42%,#ffffff_84%)] px-[92px] pt-[132px]">
+    <AbsoluteFill className="bg-[radial-gradient(circle_at_78%_50%,#e3f2ff_0%,#f7f9fc_42%,#ffffff_84%)] px-[92px] pt-[82px]">
       <div
         className="relative"
         style={{ transform: `translateY(${sceneRise}px)` }}

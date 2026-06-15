@@ -33,7 +33,7 @@ export const HomeSearchDemo = () => {
   return (
     <AbsoluteFill className="overflow-hidden bg-[radial-gradient(circle_at_78%_54%,#e3f2ff_0%,#f7f9fc_46%,#ffffff_86%)] px-[92px] pt-[132px]">
       <div className="absolute -right-[180px] bottom-[-240px] h-[760px] w-[760px] rounded-full bg-[#f3c33e]/14 blur-3xl" />
-      <div className="relative pt-20 text-[27px] font-black uppercase tracking-[0.14em] text-[#5ebbff]">
+      <div className="relative pt-4 text-[27px] font-black uppercase tracking-[0.14em] text-[#5ebbff]">
         02 Main Task
       </div>
       <h1 className="relative mt-5 max-w-[790px] text-[62px] font-black leading-[0.98] text-[#000637]">
